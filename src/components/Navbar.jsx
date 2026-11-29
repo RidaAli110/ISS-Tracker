@@ -9,7 +9,8 @@ export default function NavBar() {
       <nav className='flex items-center justify-between'>
         <NavLink to='/' className='flex items-center gap-2 md:gap-3'>
           <Satellite size={34} color='var(--icon-active)' />
-          <span className='text-(--text) text-xl font-semibold hover:text-(--icon-hover) md:text-2xl lg:text-3xl'>
+          <span className='text-(--text) text-xl font-semibold hover:text-(--icon-hover)
+         font-(family-name:--font-oxanium)  md:text-2xl lg:text-3xl'>
             ISS Tracker
           </span>
         </NavLink>

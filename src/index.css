@@ -23,6 +23,7 @@
   /* Text */
   --text: #f1f5f9;
   --text-2: #94a3b8;
+  --font-oxanium: 'Oxanium', sans-serif;
 
   /* Accents */
   --accent-blue: #38bdf8;
@@ -57,7 +58,7 @@ nav a:hover {
 }
 
 h1 {
-  font-family: 'Oxanium', sans-serif;
+  font-family: var(--font-oxanium);
   font-weight: 600;
 }
 
