@@ -23,7 +23,7 @@ export default function NavBar() {
             }
           >
             <Satellite size={23} />
-            <p className=' hidden md:block font-semibold'>Home</p>
+            <p className=' hidden md:block font-medium'>Home</p>
           </NavLink>
           <NavLink
             to='/about'
@@ -33,7 +33,7 @@ export default function NavBar() {
             }
           >
             <Rocket size={20} />
-            <p className=' hidden md:block font-semibold'>About</p>
+            <p className=' hidden md:block font-medium'>About</p>
           </NavLink>
           <NavLink
             to='/news'
@@ -43,7 +43,7 @@ export default function NavBar() {
             }
           >
             <Newspaper size={20} />
-            <p className=' hidden md:block font-semibold'>Space News</p>
+            <p className=' hidden md:block font-medium'>Space News</p>
           </NavLink>
         </div>
       </nav>

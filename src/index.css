@@ -55,6 +55,7 @@ nav a:hover {
 }
 .active {
   color: var(--icon-active);
+  font-weight: 600;
 }
 
 h1 {
@@ -123,14 +124,13 @@ h1 {
   height: 48px;
   border-radius: 50%;
   background: var(--bg);
-  border: 2px solid var(--icon-active);
+  border: 2px solid var(--icon-hover);
   box-shadow: 0 0 12px #38bdf866;
   animation: iss-pulse 2s ease-in-out infinite;
 }
 
 .iss-marker-container:hover {
-  border: 2px solid var(--icon-hover);
-  background: var(--bg-card);
+  border: 2px solid var(--icon-active);
 }
 
 .iss-marker {
