@@ -5,14 +5,29 @@ import AltitudeGraph from '../components/map-and-graph/Line-Graph';
 import { useEffect, useState } from 'react';
 import { fetchIssData } from '../services/issApi';
 
-
 export default function Home() {
-//   const [issData, setIssData] = useState(null);
-  
-//  useEffect(async () => {
+  const [issData, setIssData] = useState(null);
 
-//  })
-  
+  useEffect(() => {
+    const fetchData = async () => {
+      const fetchedData = await fetchIssData();
+      if (!fetchedData) {
+        return;
+      }
+      console.log(fetchedData);
+      setIssData(fetchedData);
+    };
+    fetchData();
+
+    const intervalId = setInterval(async () => {
+      fetchData();
+    }, 5000);
+
+    return () => {
+      clearInterval(intervalId);
+    };
+  }, []);
+
   return (
     <>
       <NavBar />
@@ -21,7 +36,7 @@ export default function Home() {
           Track the International Space Station
         </h1>
 
-        <StatsBar />
+        <StatsBar issData={issData} />
         <IssMap />
         <AltitudeGraph />
       </main>
