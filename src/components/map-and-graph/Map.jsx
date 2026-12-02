@@ -5,10 +5,25 @@ import {
   Marker,
 } from 'react-map-gl/maplibre';
 import issImage from '../../assets/satelite_5821348.png';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-export default function IssMap() {
+export default function IssMap({ issData }) {
   const mapRef = useRef(null);
+
+  const longitude = issData?.longitude;
+  const latitude = issData?.latitude;
+
+  useEffect(() => {
+    if (!issData) {
+      return;
+    }
+
+    mapRef.current?.getMap().flyTo({
+      center: [longitude, latitude],
+      zoom: 3,
+      duration: 1000,
+    });
+  }, [issData]);
 
   return (
     <section className='mt-8 min-[600px]:mt-10' aria-labelledby='map-heading'>
@@ -24,7 +39,7 @@ export default function IssMap() {
           ref={mapRef}
           initialViewState={{
             longitude: 0,
-            latitude: 50,
+            latitude: 25,
             zoom: 2,
           }}
           onLoad={() => {
@@ -84,9 +99,13 @@ export default function IssMap() {
           style={{ width: '100%', height: '500px' }}
           mapStyle={`https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json?key=${import.meta.env.VITE_CARTO_API_KEY}`}
         >
-          <NavigationControl position='top-right' />
-          <FullscreenControl position='top-right' />
-          <Marker longitude={0} latitude={20} anchor='center'>
+          <NavigationControl position='top-left' />
+          <FullscreenControl position='top-left' />
+          <Marker
+            longitude={issData && longitude}
+            latitude={issData && latitude}
+            anchor='center'
+          >
             <div className='iss-marker-container'>
               <img
                 src={issImage}

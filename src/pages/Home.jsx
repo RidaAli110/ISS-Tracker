@@ -37,7 +37,7 @@ export default function Home() {
         </h1>
 
         <StatsBar issData={issData} />
-        <IssMap />
+        <IssMap issData={issData} />
         <AltitudeGraph />
       </main>
     </>

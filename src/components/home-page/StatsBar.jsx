@@ -1,4 +1,4 @@
-export default function StatsBar() {
+export default function StatsBar({ issData }) {
   return (
     <section
       aria-label='ISS statistics'
@@ -10,7 +10,7 @@ export default function StatsBar() {
             Altitude
           </dt>
           <dd className='text-(--text) text-base min-[600px]:text-xl font-semibold'>
-            480 km
+            {`${Math.round(issData?.altitude)} km`}
           </dd>
         </div>
 
@@ -19,7 +19,7 @@ export default function StatsBar() {
             Velocity
           </dt>
           <dd className='text-(--text) text-base min-[600px]:text-xl font-semibold'>
-            27,600 km/h
+            {`${Math.round(issData?.velocity)} km/h`}
           </dd>
         </div>
 
@@ -28,7 +28,7 @@ export default function StatsBar() {
             Visibility
           </dt>
           <dd className='text-(--text) text-base min-[600px]:text-xl font-semibold'>
-            Daylight
+            {`${issData?.visibility}`}
           </dd>
         </div>
 
@@ -37,7 +37,7 @@ export default function StatsBar() {
             Footprint
           </dt>
           <dd className='text-(--text) text-base min-[600px]:text-xl font-semibold'>
-            4,543 km
+            {`${Math.round(issData?.footprint)} km`}
           </dd>
         </div>
       </dl>
