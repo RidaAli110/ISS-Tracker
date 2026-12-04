@@ -1,4 +1,4 @@
-import issImage from '../../assets/satelite_5821348.png';
+import issImage from '../../../assets/satelite_5821348.png';
 
 export default function LocateIssButton({ locateIss }) {
   return (

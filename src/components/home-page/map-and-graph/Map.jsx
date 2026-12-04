@@ -4,10 +4,10 @@ import {
   FullscreenControl,
   Marker,
 } from 'react-map-gl/maplibre';
-import issImage from '../../assets/satelite_5821348.png';
+import issImage from '../../../assets/satelite_5821348.png';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import applyMapStyles from './mapStyles';
+import applyMapStyles from '../map-and-graph/mapStyles';
 import LocateIssButton from './Locate-Iss-button';
 
 export default function IssMap({ issData }) {
@@ -146,7 +146,7 @@ export default function IssMap({ issData }) {
         </Map>
         {mapControlsContainer &&
           createPortal(
-          <LocateIssButton locateIss={locateIss} />,
+            <LocateIssButton locateIss={locateIss} />,
             mapControlsContainer,
           )}
       </div>
