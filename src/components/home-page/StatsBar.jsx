@@ -27,8 +27,8 @@ export default function StatsBar({ issData }) {
           <dt className='text-(--text-2) text-xs min-[600px]:text-sm'>
             Visibility
           </dt>
-          <dd className='text-(--text) text-base min-[600px]:text-xl font-semibold'>
-            {`${issData?.visibility}`}
+          <dd className='text-(--text) text-base min-[600px]:text-xl font-semibold capitalize'>
+            {issData?.visibility}
           </dd>
         </div>
 
