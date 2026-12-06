@@ -8,6 +8,8 @@ import { fetchIssData } from '../services/issApi';
 export default function Home() {
   const [issData, setIssData] = useState(null);
 
+  const [altitudeData, setAltitudeData] = useState([]);
+
   useEffect(() => {
     const fetchData = async () => {
       const fetchedData = await fetchIssData();
@@ -16,7 +18,18 @@ export default function Home() {
       }
       console.log(fetchedData);
       setIssData(fetchedData);
+
+      setAltitudeData((prevData) =>
+        [
+          ...prevData,
+          {
+           time: new Date().toLocaleTimeString(),
+            altitude: Math.round(fetchedData.altitude),
+          },
+        ].slice(-30),
+      );
     };
+
     fetchData();
 
     const intervalId = setInterval(async () => {
@@ -38,7 +51,7 @@ export default function Home() {
 
         <StatsBar issData={issData} />
         <IssMap issData={issData} />
-        <AltitudeGraph />
+        <AltitudeGraph altitudeData={altitudeData} />
       </main>
     </>
   );
