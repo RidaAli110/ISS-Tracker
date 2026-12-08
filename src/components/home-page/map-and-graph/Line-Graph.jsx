@@ -8,16 +8,7 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 
-const data = [
-  { time: '00:00', altitude: 418 },
-  { time: '00:05', altitude: 419 },
-  { time: '00:10', altitude: 417 },
-  { time: '00:15', altitude: 420 },
-  { time: '00:20', altitude: 418 },
-  { time: '00:25', altitude: 421 },
-];
-
-export default function AltitudeGraph() {
+export default function AltitudeGraph({ altitudeData }) {
   return (
     <section
       className='w-full h-75 mt-8 min-[600px]:mt-10'
@@ -32,10 +23,15 @@ export default function AltitudeGraph() {
       </h3>
 
       <ResponsiveContainer width='100%' height='100%'>
-        <LineChart data={data}>
+        <LineChart data={altitudeData.slice(-10)}>
           <CartesianGrid strokeDasharray='3 3' stroke='var(--border-color)' />
 
-          <XAxis dataKey='time' stroke='var(--text-2)' />
+          <XAxis
+            dataKey='time'
+            stroke='var(--text-2)'
+            interval='preserveStartEnd'
+            padding={{ left: 12, right: 12 }}
+          />
 
           <YAxis
             domain={['dataMin - 5', 'dataMax + 5']}

@@ -2,39 +2,74 @@ import NavBar from '../components/Navbar';
 import StatsBar from '../components/home-page/StatsBar';
 import IssMap from '../components/home-page/map-and-graph/Map';
 import AltitudeGraph from '../components/home-page/map-and-graph/Line-Graph';
-import { useEffect, useState } from 'react';
-import { fetchIssData } from '../services/issApi';
+import { useEffect, useState, useRef } from 'react';
+import { fetchIssData, fetchPreviousAltitude } from '../services/issApi';
 
 export default function Home() {
   const [issData, setIssData] = useState(null);
 
   const [altitudeData, setAltitudeData] = useState([]);
 
+  const lastAltitudeDataRef = useRef(0);
+
   useEffect(() => {
-    const fetchData = async () => {
+    let intervalId;
+
+    const fetchLiveData = async () => {
       const fetchedData = await fetchIssData();
+
       if (!fetchedData) {
         return;
       }
-      console.log(fetchedData);
-      setIssData(fetchedData);
 
-      setAltitudeData((prevData) =>
-        [
-          ...prevData,
-          {
-           time: new Date().toLocaleTimeString(),
-            altitude: Math.round(fetchedData.altitude),
-          },
-        ].slice(-30),
-      );
+      setIssData(fetchedData);
+      return fetchedData;
     };
 
-    fetchData();
+    // Historical Altitude data
+    const loadPrevAlt = async () => {
+      const historicalAltitudeData = await fetchPreviousAltitude();
 
-    const intervalId = setInterval(async () => {
-      fetchData();
-    }, 5000);
+      if (historicalAltitudeData) {
+        setAltitudeData(historicalAltitudeData.reverse());
+      }
+    };
+
+    const getLiveAltData = async () => {
+      await fetchLiveData();
+
+      lastAltitudeDataRef.current = Date.now();
+
+      intervalId = setInterval(async () => {
+        const fetchedData = await fetchLiveData();
+
+        if (!fetchedData) return;
+
+        if (Date.now() - lastAltitudeDataRef.current >= 60000) {
+          setAltitudeData((prevData) =>
+            [
+              ...prevData,
+              {
+                time: new Date().toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                }),
+                altitude: Math.round(fetchedData.altitude),
+              },
+            ].slice(-10),
+          );
+
+          lastAltitudeDataRef.current = Date.now();
+        }
+      }, 5000);
+    };
+
+    const initializeTracker = async () => {
+      await loadPrevAlt();
+      await getLiveAltData();
+    };
+
+    initializeTracker();
 
     return () => {
       clearInterval(intervalId);

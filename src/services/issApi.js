@@ -16,7 +16,7 @@ export async function fetchIssData() {
 export async function fetchPreviousAltitude() {
   const now = Math.floor(Date.now() / 1000);
 
-  const timestamps = Array.from({ length: 10 }, (_, index) => {
+  const timestamps = Array.from({ length: 10}, (_, index) => {
     return now - index * 60;
   });
 
@@ -30,8 +30,17 @@ export async function fetchPreviousAltitude() {
     }
 
     const data = await res.json();
-    console.log(data);
-    return data;
+
+    const formattedData = data.map((entry) => ({
+      time: new Date(entry.timestamp * 1000).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+      altitude: Math.round(entry.altitude),
+    }));
+
+    console.log(formattedData);
+    return formattedData;
   } catch (error) {
     console.error(error);
   }
