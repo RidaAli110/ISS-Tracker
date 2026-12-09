@@ -10,20 +10,20 @@ export default function Home() {
 
   const [altitudeData, setAltitudeData] = useState([]);
 
-  const lastAltitudeDataRef = useRef(0);
+  const lastMinuteRef = useRef(null);
 
   useEffect(() => {
     let intervalId;
 
-    const fetchLiveData = async () => {
-      const fetchedData = await fetchIssData();
+    const fetchLiveIssData = async () => {
+      const liveData = await fetchIssData();
 
-      if (!fetchedData) {
+      if (!liveData) {
         return;
       }
 
-      setIssData(fetchedData);
-      return fetchedData;
+      setIssData(liveData);
+      return liveData;
     };
 
     // Historical Altitude data
@@ -36,16 +36,15 @@ export default function Home() {
     };
 
     const getLiveAltData = async () => {
-      await fetchLiveData();
-
-      lastAltitudeDataRef.current = Date.now();
+      await fetchLiveIssData();
 
       intervalId = setInterval(async () => {
-        const fetchedData = await fetchLiveData();
+        const fetchedData = await fetchLiveIssData();
 
         if (!fetchedData) return;
 
-        if (Date.now() - lastAltitudeDataRef.current >= 60000) {
+        const currentMinute = Math.floor(Date.now() / 60000);
+        if (currentMinute !== lastMinuteRef.current) {
           setAltitudeData((prevData) =>
             [
               ...prevData,
@@ -59,7 +58,7 @@ export default function Home() {
             ].slice(-10),
           );
 
-          lastAltitudeDataRef.current = Date.now();
+           lastMinuteRef.current = currentMinute;
         }
       }, 5000);
     };
