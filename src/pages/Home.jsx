@@ -78,7 +78,7 @@ export default function Home() {
   return (
     <>
       <NavBar />
-      <main>
+      <main className='mx-5 md:mx-6' >
         <h1 className='text-2xl md:text-3xl text-(--text) text-center mt-12 md:mt-17'>
           Track the International Space Station
         </h1>

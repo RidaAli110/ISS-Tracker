@@ -6,7 +6,7 @@ import { NavLink } from 'react-router';
 export default function NavBar() {
   return (
     <header>
-      <nav className='flex items-center justify-between'>
+      <nav className='flex items-center justify-between mb-8 mt-4 mx-5'>
         <NavLink to='/' className='flex items-center gap-2 md:gap-3'>
           <Satellite size={34} color='var(--icon-active)' />
           <span className='text-(--text) text-xl font-semibold hover:text-(--icon-hover)

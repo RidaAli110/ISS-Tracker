@@ -41,7 +41,6 @@
 body {
   background-color: var(--bg);
   font-family: 'Manrope', sans-serif;
-  margin: 1rem 1.5rem;
 }
 
 @layer base {
@@ -179,13 +178,6 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .iss-marker-container {
     animation: none;
-  }
-}
-
-/* media queries */
-@media (min-width: 600px) {
-  body {
-    margin: 1.2rem 2rem;
   }
 }
 
