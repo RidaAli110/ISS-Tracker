@@ -33,6 +33,8 @@ export default function Home() {
       if (historicalAltitudeData) {
         setAltitudeData(historicalAltitudeData.reverse());
       }
+
+      lastMinuteRef.current = Math.floor(Date.now() / 60000);
     };
 
     const getLiveAltData = async () => {
@@ -58,7 +60,7 @@ export default function Home() {
             ].slice(-10),
           );
 
-           lastMinuteRef.current = currentMinute;
+          lastMinuteRef.current = currentMinute;
         }
       }, 5000);
     };
@@ -78,7 +80,7 @@ export default function Home() {
   return (
     <>
       <NavBar />
-      <main className='mx-5 md:mx-6' >
+      <main className='mx-5 md:mx-6'>
         <h1 className='text-2xl md:text-3xl text-(--text) text-center mt-12 md:mt-17'>
           Track the International Space Station
         </h1>
