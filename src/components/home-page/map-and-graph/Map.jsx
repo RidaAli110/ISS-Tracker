@@ -53,7 +53,7 @@ export default function IssMap({ issData }) {
         id='map-heading'
         className='mb-4 flex items-center justify-center gap-3 text-xl sm:text-2xl font-bold text-(--text)'
       >
-        <span className=' dot h-2 w-2 rounded-full bg-(--accent-green)'></span>
+        <span className=' animate-pulse h-2 w-2 rounded-full bg-(--accent-green)'></span>
         ISS Live Location
       </h2>
       <div

@@ -43,6 +43,10 @@ body {
   font-family: 'Manrope', sans-serif;
 }
 
+button {
+  cursor: pointer;
+}
+
 @layer base {
   :focus-visible {
     outline: 2px solid var(--accent-blue);
@@ -83,59 +87,38 @@ h1 {
 
 /* Map controls container */
 .maplibregl-ctrl-group {
-  background-color: var(--bg-card);
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
+  border-radius: 8px;
   overflow: hidden;
   box-shadow: none;
 }
 
-.maplibregl-ctrl-top-left button {
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-/* Individual control buttons */
-.maplibregl-ctrl-group button {
+/* Individual buttons */
+.maplibregl-ctrl-group > button {
   background-color: var(--bg-card);
   border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 200ms ease;
 }
 
-/* Control button hover */
-.maplibregl-ctrl-group button:hover {
-  background-color: var(--bg-2);
+/* Focus styles*/
+.maplibregl-ctrl-group > button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: -2px;
+  background-color: var(--locate-iss-hover);
+  z-index: 1;
 }
 
 /* Control icons */
-.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+.maplibregl-ctrl-group > button .maplibregl-ctrl-icon {
   filter: brightness(0) invert(1);
 }
 
-/* Remove the default border between controls */
-.maplibregl-ctrl-group button:last-child {
-  border-bottom: none;
-}
-
-/* Green and Blue dot blinking animation */
-.dot {
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.2;
-  }
-}
-
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .dot {
-    animation: none;
-  }
+/* Locate ISS button */
+.maplibregl-ctrl-top-left button {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 /* Iss marker */
@@ -181,5 +164,9 @@ h1 {
   }
 }
 
-/* Animations code from ChatGpt */
-/* Used AI to get ideas for :root color palette */
+
+/* Used AI to get ideas for 
+:root color palette
+map controls styling
+animations
+*/
