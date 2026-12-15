@@ -4,7 +4,7 @@ import {
   FullscreenControl,
   Marker,
 } from 'react-map-gl/maplibre';
-import issImage from '../../../assets/satelite_5821348.png';
+import issImage from '../../../assets/icons/satelite_5821348.png';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import applyMapStyles from '../map-and-graph/mapStyles';
