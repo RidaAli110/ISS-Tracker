@@ -16,7 +16,7 @@ export async function fetchIssData() {
 export async function fetchPreviousAltitude() {
   const now = Math.floor(Date.now() / 1000);
 
-  const timestamps = Array.from({ length: 10}, (_, index) => {
+  const timestamps = Array.from({ length: 10 }, (_, index) => {
     return now - index * 60;
   });
 
@@ -45,3 +45,22 @@ export async function fetchPreviousAltitude() {
     console.error(error);
   }
 }
+
+export async function getNextLaunch() {
+  try {
+    const response = await fetch(
+      'https://fdo.rocketlaunch.live/json/launches/next/5',
+    );
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch upcoming launches');
+    }
+
+    const data = await response.json();
+    console.log(data.result);
+    return data.result;
+  } catch (error) {
+    console.error(error);
+  }
+}
+getNextLaunch();
