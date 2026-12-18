@@ -23,7 +23,10 @@ export default function AltitudeGraph({ altitudeData }) {
       </h3>
 
       <ResponsiveContainer width='100%' height='100%'>
-        <LineChart data={altitudeData.slice(-10)}>
+        <LineChart
+          data={altitudeData.slice(-10)}
+          margin={{ top: 5, right: 10, bottom: 5, left: 0 }}
+        >
           <CartesianGrid strokeDasharray='3 3' stroke='var(--border-color)' />
 
           <XAxis
@@ -34,8 +37,8 @@ export default function AltitudeGraph({ altitudeData }) {
           />
 
           <YAxis
-            domain={['dataMin - 5', 'dataMax + 5']}
-            stroke='var(--text-2)'
+            domain={['dataMin - 2', 'dataMax + 2']}
+            stroke='var(--text-3)'
             unit=' km'
           />
 

@@ -3,7 +3,7 @@
 
 :root {
   /* Backgrounds */
-  --bg: #080d1a;
+  --bg: radial-gradient(ellipse at top, #17243a 0%, #080d1a 65%);
   --bg-card: #111b2e;
   --bg-2: #1a2940;
 
@@ -40,7 +40,9 @@
 }
 
 body {
-  background-color: var(--bg);
+  background: var(--bg);
+  background-attachment: fixed;
+  min-height: 100vh;
   font-family: 'Manrope', sans-serif;
 }
 
@@ -164,7 +166,6 @@ h1 {
     animation: none;
   }
 }
-
 
 /* Used AI to get ideas for 
 :root color palette
