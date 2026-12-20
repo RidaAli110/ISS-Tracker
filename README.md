@@ -6,7 +6,7 @@
 
 - [React](https://react.dev/)
 - [React Router](https://reactrouter.com/)
-- [TailwindCss](https://tailwindcss.com/)
+- [Tailwind CSS](https://tailwindcss.com/)
 
 ### Mapping & Data Visualization
 
@@ -24,5 +24,6 @@
 ### Icons & Images
 
 - [Lucide](https://lucide.dev/icons/)
+- [ISS icon](https://iconhub.com/icons/international-space-station-sf6824455)
 - [Space News Background – Desktop (Pexels)](https://www.pexels.com/photo/woman-in-a-pink-coat-and-a-space-helmet-7170770/)
 - [Space News Background – Mobile (Pexels)](https://www.pexels.com/photo/woman-in-an-astronaut-costume-7170761/)
