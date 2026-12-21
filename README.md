@@ -17,7 +17,6 @@
 
 - [Where The ISS At?](https://wheretheiss.at/w/developer)
 - [Spaceflight News API](https://www.spaceflightnewsapi.net/)
-- [RocketLaunch.Live](https://www.rocketlaunch.live/api)
 
 ## Credits & Acknowledgements
 
