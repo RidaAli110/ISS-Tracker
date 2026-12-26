@@ -1,3 +1,5 @@
+// APOD stands for Astronomy Picture Of The Day
+
 export async function fetchAPOD() {
   try {
     const res = await fetch(
@@ -9,10 +11,8 @@ export async function fetchAPOD() {
     }
 
     const data = await res.json();
-    console.log(data);
     return data;
   } catch (error) {
     console.error(error);
   }
 }
-fetchAPOD();
