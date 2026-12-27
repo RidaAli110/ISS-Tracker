@@ -1,6 +1,5 @@
 import astronautBgDesktop from '../../assets/images/space-news-bg-desktop.jpg';
 import astronautBgMobile from '../../assets/images/space-news-bg-mobile.jpg';
-// import astronautBgMobile from '../../assets/images/Untitled design(2).jpg';
 import DiscoverSpaceIn3dBtn from './DiscoverSpaceIn3dBtn';
 import ExploreSpaceNewsBtn from './ExploreSpaceNewsBtn';
 export default function HeroSection() {

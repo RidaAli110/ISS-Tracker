@@ -19,11 +19,11 @@ function SpaceNews() {
 
   return (
     <>
-      <section className='relative min-h-screen overflow-hidden'>
+      <section className='relative xl:min-h-screen pb-10 overflow-hidden'>
         <NavBar />
         <HeroSection />
       </section>
-      <main className=''>
+      <main className='mt-10 '>
         <AstronomyPictureOfTheDay apod={apod} />
       </main>
     </>
