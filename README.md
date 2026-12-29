@@ -27,3 +27,36 @@
 - [ISS icon](https://iconhub.com/icons/international-space-station-sf6824455)
 - [Space News Background – Desktop (Pexels)](https://www.pexels.com/photo/woman-in-a-pink-coat-and-a-space-helmet-7170770/)
 - [Space News Background – Mobile (Pexels)](https://www.pexels.com/photo/woman-in-an-astronaut-costume-7170761/)
+
+## Getting Started
+
+Follow these instructions to run the project locally.
+
+### Prerequisites
+
+- A modern web browser (Chrome, Firefox, Edge, etc.).
+- Visual Studio Code (or another code editor).
+- Live Server extension for VS Code.
+- An internet connection to access the API's.
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/RidaAli110/ISS-Tracker.git
+   ```
+
+2. Navigate into the project folder:
+
+   ```bash
+   cd ISS-Tracker
+   ```
+
+3. Open the project in your preferred code editor.
+
+   ```bash
+   code .
+   ```
+
+4. Start the development server.
