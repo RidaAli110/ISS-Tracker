@@ -1,5 +1,20 @@
 # ISS-Tracker
 
+
+## Features
+
+### Live ISS Tracking
+
+- **ISS Tracker:** View the live location of the ISS displayed on an interactive map.
+- **Stats:** Live ISS altitude, Visibility and velocity.
+- **Up to date information:** Automatic updates every 5 seconds to keep data current data fetched from [Where The ISS At?](https://wheretheiss.at/w/developer).
+- **Interactive map:** Explore the map using zoom and navigation controls powered by [MapLibre GL JS](https://maplibre.org/).
+
+### Space News
+
+- **Astronomy picture of the day:** View NASA's Astronomy picture of the day provided by [NASA APOD API](https://science.nasa.gov/apod/).
+- **Space News:** Explore articles, blogs and reports all content from [Spaceflight News API](https://www.spaceflightnewsapi.net/).
+
 ## Tools & Technologies
 
 ### Frontend Development
