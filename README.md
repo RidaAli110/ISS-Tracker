@@ -34,15 +34,6 @@
 - [Spaceflight News API](https://www.spaceflightnewsapi.net/)
 - [NASA APOD API](https://science.nasa.gov/apod/)
 
-## Credits & Acknowledgements
-
-### Icons & Images
-
-- [Lucide](https://lucide.dev/icons/)
-- [ISS icon](https://iconhub.com/icons/international-space-station-sf6824455)
-- [Space News Background – Desktop (Pexels)](https://www.pexels.com/photo/woman-in-a-pink-coat-and-a-space-helmet-7170770/)
-- [Space News Background – Mobile (Pexels)](https://www.pexels.com/photo/woman-in-an-astronaut-costume-7170761/)
-
 ## Getting Started
 
 Follow these instructions to run the project locally.
@@ -75,3 +66,13 @@ Follow these instructions to run the project locally.
    ```
 
 4. Start the development server.
+
+
+## Credits & Acknowledgements
+
+### Icons & Images
+
+- [Lucide](https://lucide.dev/icons/)
+- [ISS icon](https://iconhub.com/icons/international-space-station-sf6824455)
+- [Space News Background – Desktop (Pexels)](https://www.pexels.com/photo/woman-in-a-pink-coat-and-a-space-helmet-7170770/)
+- [Space News Background – Mobile (Pexels)](https://www.pexels.com/photo/woman-in-an-astronaut-costume-7170761/)
