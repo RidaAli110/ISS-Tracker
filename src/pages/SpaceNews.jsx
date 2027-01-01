@@ -23,7 +23,7 @@ function SpaceNews() {
         <NavBar />
         <HeroSection />
       </section>
-      <main className='mt-10 mx-5 md:mx-6 '>
+      <main className='mt-10 my-5 mx-5 md:mx-6 '>
         <AstronomyPictureOfTheDay apod={apod} />
       </main>
     </>

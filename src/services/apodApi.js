@@ -11,7 +11,7 @@ export async function fetchAPOD() {
     }
 
     const data = await res.json();
-    return data;
+    return data[0];
   } catch (error) {
     console.error(error);
   }
